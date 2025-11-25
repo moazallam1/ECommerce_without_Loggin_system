@@ -1,0 +1,135 @@
+import { injectQuery as __vite__injectQuery } from "/@vite/client";import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/main.js");import {
+  __export,
+  __spreadValues
+} from "/chunk-SG2LYVAH.js";
+
+// src/main.ts
+import { bootstrapApplication } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_platform-browser.js?v=61fe1447";
+
+// src/app/app.config.ts
+import { provideZoneChangeDetection } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_core.js?v=61fe1447";
+import { provideRouter, withHashLocation, withInMemoryScrolling, withViewTransitions } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_router.js?v=61fe1447";
+
+// src/app/app.routes.ts
+var routes = [
+  __spreadValues({
+    path: "",
+    loadComponent: () => import("/chunk-SGPUESD2.js").then((m) => m.MealLayoutComponent),
+    children: [
+      { path: "", redirectTo: "category/all", pathMatch: "full" },
+      {
+        path: "category/:categoryName",
+        loadComponent: () => import("/chunk-EBUYREFF.js").then((m) => m.MealsComponent)
+      },
+      {
+        path: "mealdetails/:mealId",
+        loadComponent: () => import("/chunk-M5DG6CHS.js").then((m) => m.MealDetailsComponent)
+      }
+    ]
+  }, false ? { \u0275entryName: "src/app/Components/meal-layout/meal-layout.component.ts" } : {}),
+  __spreadValues({
+    path: "**",
+    loadComponent: () => import("/chunk-TP3M537P.js").then((m) => m.NotFoundComponent)
+  }, false ? { \u0275entryName: "src/app/Components/not-found/not-found.component.ts" } : {})
+];
+
+// src/app/app.config.ts
+import { provideClientHydration, withEventReplay } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_platform-browser.js?v=61fe1447";
+var appConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes, withViewTransitions(), withHashLocation(), withInMemoryScrolling({ scrollPositionRestoration: "top" })),
+    provideClientHydration(withEventReplay())
+  ]
+};
+
+// src/app/app.component.ts
+import { Component } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_core.js?v=61fe1447";
+import { RouterOutlet } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_router.js?v=61fe1447";
+import { initFlowbite } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/flowbite.js?v=61fe1447";
+import * as i02 from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_core.js?v=61fe1447";
+
+// src/app/Services/flowbite/flowbite.service.ts
+var flowbite_service_exports = {};
+__export(flowbite_service_exports, {
+  FlowbiteService: () => FlowbiteService
+});
+import { Injectable, Inject, PLATFORM_ID } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_core.js?v=61fe1447";
+import { isPlatformBrowser } from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_common.js?v=61fe1447";
+import * as i0 from "/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/@angular_core.js?v=61fe1447";
+var FlowbiteService = class _FlowbiteService {
+  platformId;
+  constructor(platformId) {
+    this.platformId = platformId;
+  }
+  loadFlowbite(callback) {
+    if (isPlatformBrowser(this.platformId)) {
+      import("/@fs/D:/ROUTE/Front_End/Angular/ANGULAR_REVISION/Recipe/.angular/cache/19.2.19/Recipe/vite/deps/flowbite.js?v=61fe1447").then((flowbite) => {
+        callback(flowbite);
+      });
+    }
+  }
+  static \u0275fac = function FlowbiteService_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _FlowbiteService)(i0.\u0275\u0275inject(PLATFORM_ID));
+  };
+  static \u0275prov = /* @__PURE__ */ i0.\u0275\u0275defineInjectable({ token: _FlowbiteService, factory: _FlowbiteService.\u0275fac, providedIn: "root" });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i0.\u0275setClassMetadata(FlowbiteService, [{
+    type: Injectable,
+    args: [{
+      providedIn: "root"
+    }]
+  }], () => [{ type: void 0, decorators: [{
+    type: Inject,
+    args: [PLATFORM_ID]
+  }] }], null);
+})();
+
+// src/app/app.component.ts
+var AppComponent = class _AppComponent {
+  flowbiteService;
+  title = "Recipe";
+  constructor(flowbiteService) {
+    this.flowbiteService = flowbiteService;
+  }
+  ngOnInit() {
+    this.flowbiteService.loadFlowbite(() => {
+      initFlowbite();
+    });
+  }
+  static \u0275fac = function AppComponent_Factory(__ngFactoryType__) {
+    return new (__ngFactoryType__ || _AppComponent)(i02.\u0275\u0275directiveInject(FlowbiteService));
+  };
+  static \u0275cmp = /* @__PURE__ */ i02.\u0275\u0275defineComponent({ type: _AppComponent, selectors: [["app-root"]], decls: 1, vars: 0, template: function AppComponent_Template(rf, ctx) {
+    if (rf & 1) {
+      i02.\u0275\u0275element(0, "router-outlet");
+    }
+  }, dependencies: [RouterOutlet], encapsulation: 2 });
+};
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i02.\u0275setClassMetadata(AppComponent, [{
+    type: Component,
+    args: [{ selector: "app-root", imports: [RouterOutlet], template: "\r\n\r\n<router-outlet></router-outlet>\r\n\r\n" }]
+  }], () => [{ type: FlowbiteService }], null);
+})();
+(() => {
+  (typeof ngDevMode === "undefined" || ngDevMode) && i02.\u0275setClassDebugInfo(AppComponent, { className: "AppComponent", filePath: "src/app/app.component.ts", lineNumber: 12 });
+})();
+(() => {
+  const id = "src%2Fapp%2Fapp.component.ts%40AppComponent";
+  function AppComponent_HmrLoad(t) {
+    import(
+      /* @vite-ignore */
+      __vite__injectQuery(i02.\u0275\u0275getReplaceMetadataURL(id, t, import.meta.url), 'import')
+    ).then((m) => m.default && i02.\u0275\u0275replaceMetadata(AppComponent, m.default, [i02, flowbite_service_exports], [RouterOutlet, Component], import.meta, id));
+  }
+  (typeof ngDevMode === "undefined" || ngDevMode) && AppComponent_HmrLoad(Date.now());
+  (typeof ngDevMode === "undefined" || ngDevMode) && (import.meta.hot && import.meta.hot.on("angular:component-update", (d) => d.id === id && AppComponent_HmrLoad(d.timestamp)));
+})();
+
+// src/main.ts
+bootstrapApplication(AppComponent, appConfig).catch((err) => console.error(err));
+
+
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9tYWluLnRzIiwic3JjL2FwcC9hcHAuY29uZmlnLnRzIiwic3JjL2FwcC9hcHAucm91dGVzLnRzIiwic3JjL2FwcC9hcHAuY29tcG9uZW50LnRzIiwic3JjL2FwcC9hcHAuY29tcG9uZW50Lmh0bWwiLCJzcmMvYXBwL1NlcnZpY2VzL2Zsb3diaXRlL2Zsb3diaXRlLnNlcnZpY2UudHMiXSwic291cmNlc0NvbnRlbnQiOlsiaW1wb3J0IHsgYm9vdHN0cmFwQXBwbGljYXRpb24gfSBmcm9tICdAYW5ndWxhci9wbGF0Zm9ybS1icm93c2VyJztcclxuaW1wb3J0IHsgYXBwQ29uZmlnIH0gZnJvbSAnLi9hcHAvYXBwLmNvbmZpZyc7XHJcbmltcG9ydCB7IEFwcENvbXBvbmVudCB9IGZyb20gJy4vYXBwL2FwcC5jb21wb25lbnQnO1xyXG5cclxuYm9vdHN0cmFwQXBwbGljYXRpb24oQXBwQ29tcG9uZW50LCBhcHBDb25maWcpXHJcbiAgLmNhdGNoKChlcnIpID0+IGNvbnNvbGUuZXJyb3IoZXJyKSk7XHJcbiIsImltcG9ydCB7IEFwcGxpY2F0aW9uQ29uZmlnLCBwcm92aWRlWm9uZUNoYW5nZURldGVjdGlvbiB9IGZyb20gJ0Bhbmd1bGFyL2NvcmUnO1xyXG5pbXBvcnQgeyBwcm92aWRlUm91dGVyLCB3aXRoSGFzaExvY2F0aW9uLCB3aXRoSW5NZW1vcnlTY3JvbGxpbmcsIHdpdGhWaWV3VHJhbnNpdGlvbnMgfSBmcm9tICdAYW5ndWxhci9yb3V0ZXInO1xyXG5cclxuaW1wb3J0IHsgcm91dGVzIH0gZnJvbSAnLi9hcHAucm91dGVzJztcclxuaW1wb3J0IHsgcHJvdmlkZUNsaWVudEh5ZHJhdGlvbiwgd2l0aEV2ZW50UmVwbGF5IH0gZnJvbSAnQGFuZ3VsYXIvcGxhdGZvcm0tYnJvd3Nlcic7XHJcblxyXG5leHBvcnQgY29uc3QgYXBwQ29uZmlnOiBBcHBsaWNhdGlvbkNvbmZpZyA9IHtcclxuICBwcm92aWRlcnM6IFtwcm92aWRlWm9uZUNoYW5nZURldGVjdGlvbih7IGV2ZW50Q29hbGVzY2luZzogdHJ1ZSB9KSwgcHJvdmlkZVJvdXRlcihyb3V0ZXMsd2l0aFZpZXdUcmFuc2l0aW9ucygpLHdpdGhIYXNoTG9jYXRpb24oKSx3aXRoSW5NZW1vcnlTY3JvbGxpbmcoeyBzY3JvbGxQb3NpdGlvblJlc3RvcmF0aW9uOiAndG9wJyB9KSksIFxyXG4gICAgXHJcbiAgICBwcm92aWRlQ2xpZW50SHlkcmF0aW9uKHdpdGhFdmVudFJlcGxheSgpKV1cclxufTtcclxuIiwiaW1wb3J0IHsgUm91dGVzIH0gZnJvbSAnQGFuZ3VsYXIvcm91dGVyJztcclxuaW1wb3J0IHsgTWVhbExheW91dENvbXBvbmVudCB9IGZyb20gJy4vQ29tcG9uZW50cy9tZWFsLWxheW91dC9tZWFsLWxheW91dC5jb21wb25lbnQnO1xyXG5pbXBvcnQgeyBOb3RGb3VuZENvbXBvbmVudCB9IGZyb20gJy4vQ29tcG9uZW50cy9ub3QtZm91bmQvbm90LWZvdW5kLmNvbXBvbmVudCc7XHJcblxyXG5leHBvcnQgY29uc3Qgcm91dGVzOiBSb3V0ZXMgPSBbXHJcbiAge1xyXG4gICAgcGF0aDogJycsXHJcbiAgICBsb2FkQ29tcG9uZW50OiAoKSA9PlxyXG4gICAgICBpbXBvcnQoJy4vQ29tcG9uZW50cy9tZWFsLWxheW91dC9tZWFsLWxheW91dC5jb21wb25lbnQnKS50aGVuKFxyXG4gICAgICAgIChtKSA9PiBtLk1lYWxMYXlvdXRDb21wb25lbnRcclxuICAgICAgKSxcclxuXHJcbiAgICBjaGlsZHJlbjogW1xyXG4gICAgICB7IHBhdGg6ICcnLCByZWRpcmVjdFRvOiAnY2F0ZWdvcnkvYWxsJywgcGF0aE1hdGNoOiAnZnVsbCcgfSxcclxuICAgICAge1xyXG4gICAgICAgIHBhdGg6ICdjYXRlZ29yeS86Y2F0ZWdvcnlOYW1lJyxcclxuICAgICAgICBsb2FkQ29tcG9uZW50OiAoKSA9PlxyXG4gICAgICAgICAgaW1wb3J0KCcuL0NvbXBvbmVudHMvbWVhbHMvbWVhbHMuY29tcG9uZW50JykudGhlbihcclxuICAgICAgICAgICAgKG0pID0+IG0uTWVhbHNDb21wb25lbnRcclxuICAgICAgICAgICksXHJcbiAgICAgIH0sXHJcbiAgICAgIHtcclxuICAgICAgICBwYXRoOiAnbWVhbGRldGFpbHMvOm1lYWxJZCcsXHJcbiAgICAgICAgbG9hZENvbXBvbmVudDogKCkgPT5cclxuICAgICAgICAgIGltcG9ydCgnLi9Db21wb25lbnRzL21lYWwtZGV0YWlscy9tZWFsLWRldGFpbHMuY29tcG9uZW50JykudGhlbihcclxuICAgICAgICAgICAgKG0pID0+IG0uTWVhbERldGFpbHNDb21wb25lbnRcclxuICAgICAgICAgICksXHJcbiAgICAgIH0sXHJcbiAgICBdLFxyXG4gIH0sXHJcbiAge1xyXG4gICAgcGF0aDogJyoqJyxcclxuICAgIGxvYWRDb21wb25lbnQ6ICgpID0+XHJcbiAgICAgIGltcG9ydCgnLi9Db21wb25lbnRzL25vdC1mb3VuZC9ub3QtZm91bmQuY29tcG9uZW50JykudGhlbihcclxuICAgICAgICAobSkgPT4gbS5Ob3RGb3VuZENvbXBvbmVudFxyXG4gICAgICApLFxyXG4gIH0sXHJcbl07XHJcbiIsImltcG9ydCB7IENvbXBvbmVudCwgT25Jbml0IH0gZnJvbSAnQGFuZ3VsYXIvY29yZSc7XHJcbmltcG9ydCB7IFJvdXRlck91dGxldCB9IGZyb20gJ0Bhbmd1bGFyL3JvdXRlcic7XHJcbmltcG9ydCB7IGluaXRGbG93Yml0ZSB9IGZyb20gJ2Zsb3diaXRlJztcclxuaW1wb3J0IHsgRmxvd2JpdGVTZXJ2aWNlIH0gZnJvbSAnLi9TZXJ2aWNlcy9mbG93Yml0ZS9mbG93Yml0ZS5zZXJ2aWNlJztcclxuXHJcbkBDb21wb25lbnQoe1xyXG4gIHNlbGVjdG9yOiAnYXBwLXJvb3QnLFxyXG4gIGltcG9ydHM6IFtSb3V0ZXJPdXRsZXRdLFxyXG4gIHRlbXBsYXRlVXJsOiAnLi9hcHAuY29tcG9uZW50Lmh0bWwnLFxyXG4gIHN0eWxlVXJsOiAnLi9hcHAuY29tcG9uZW50LnNjc3MnLFxyXG59KVxyXG5leHBvcnQgY2xhc3MgQXBwQ29tcG9uZW50IGltcGxlbWVudHMgT25Jbml0IHtcclxuXHJcbiAgdGl0bGUgPSAnUmVjaXBlJztcclxuXHJcbiAgICBjb25zdHJ1Y3Rvcihwcml2YXRlIGZsb3diaXRlU2VydmljZTogRmxvd2JpdGVTZXJ2aWNlKSB7fVxyXG5cclxuXHJcblxyXG5cclxuICAgbmdPbkluaXQoKTogdm9pZCB7XHJcbiAgICB0aGlzLmZsb3diaXRlU2VydmljZS5sb2FkRmxvd2JpdGUoKCkgPT4ge1xyXG4gICAgICBpbml0Rmxvd2JpdGUoKTtcclxuICAgIH0pO1xyXG4gIH1cclxuXHJcblxyXG59XHJcbiIsIlxyXG5cclxuPHJvdXRlci1vdXRsZXQ+PC9yb3V0ZXItb3V0bGV0PlxyXG5cclxuIiwiaW1wb3J0IHsgSW5qZWN0YWJsZSwgSW5qZWN0LCBQTEFURk9STV9JRCB9IGZyb20gJ0Bhbmd1bGFyL2NvcmUnO1xyXG5pbXBvcnQgeyBpc1BsYXRmb3JtQnJvd3NlciB9IGZyb20gJ0Bhbmd1bGFyL2NvbW1vbic7XHJcblxyXG5ASW5qZWN0YWJsZSh7XHJcbiAgcHJvdmlkZWRJbjogJ3Jvb3QnXHJcbn0pXHJcbmV4cG9ydCBjbGFzcyBGbG93Yml0ZVNlcnZpY2Uge1xyXG5jb25zdHJ1Y3RvcihASW5qZWN0KFBMQVRGT1JNX0lEKSBwcml2YXRlIHBsYXRmb3JtSWQ6IGFueSkge31cclxuXHJcbiAgbG9hZEZsb3diaXRlKGNhbGxiYWNrOiAoZmxvd2JpdGU6IGFueSkgPT4gdm9pZCkge1xyXG4gICAgaWYgKGlzUGxhdGZvcm1Ccm93c2VyKHRoaXMucGxhdGZvcm1JZCkpIHtcclxuICAgICAgaW1wb3J0KCdmbG93Yml0ZScpLnRoZW4oZmxvd2JpdGUgPT4ge1xyXG4gICAgICAgIGNhbGxiYWNrKGZsb3diaXRlKTtcclxuICAgICAgfSk7XHJcbiAgICB9XHJcbiAgfVxyXG59XHJcbiJdLCJtYXBwaW5ncyI6Ijs7Ozs7O0FBQUEsU0FBUyw0QkFBNEI7OztBQ0FyQyxTQUE0QixrQ0FBa0M7QUFDOUQsU0FBUyxlQUFlLGtCQUFrQix1QkFBdUIsMkJBQTJCOzs7QUNHckYsSUFBTSxTQUFpQjtFQUM1QjtJQUNFLE1BQU07SUFDTixlQUFlLE1BQ2IsT0FBTyxxQkFBZ0QsRUFBRSxLQUN2RCxDQUFDLE1BQU0sRUFBRSxtQkFBbUI7SUFHaEMsVUFBVTtNQUNSLEVBQUUsTUFBTSxJQUFJLFlBQVksZ0JBQWdCLFdBQVcsT0FBTTtNQUN6RDtRQUNFLE1BQU07UUFDTixlQUFlLE1BQ2IsT0FBTyxxQkFBb0MsRUFBRSxLQUMzQyxDQUFDLE1BQU0sRUFBRSxjQUFjOztNQUc3QjtRQUNFLE1BQU07UUFDTixlQUFlLE1BQ2IsT0FBTyxxQkFBa0QsRUFBRSxLQUN6RCxDQUFDLE1BQU0sRUFBRSxvQkFBb0I7Ozs7RUFLdkM7SUFDRSxNQUFNO0lBQ04sZUFBZSxNQUNiLE9BQU8scUJBQTRDLEVBQUUsS0FDbkQsQ0FBQyxNQUFNLEVBQUUsaUJBQWlCOzs7OztBRDlCbEMsU0FBUyx3QkFBd0IsdUJBQXVCO0FBRWpELElBQU0sWUFBK0I7RUFDMUMsV0FBVztJQUFDLDJCQUEyQixFQUFFLGlCQUFpQixLQUFJLENBQUU7SUFBRyxjQUFjLFFBQU8sb0JBQW1CLEdBQUcsaUJBQWdCLEdBQUcsc0JBQXNCLEVBQUUsMkJBQTJCLE1BQUssQ0FBRSxDQUFDO0lBRTFMLHVCQUF1QixnQkFBZSxDQUFFO0VBQUM7Ozs7QUVUN0MsU0FBUyxpQkFBeUI7QUFDbEMsU0FBUyxvQkFBb0I7QUFDN0IsU0FBUyxvQkFBb0I7Ozs7QUVGN0I7Ozs7U0FBUyxZQUFZLFFBQVEsbUJBQW1CO0FBQ2hELFNBQVMseUJBQXlCOztBQUs1QixJQUFPLGtCQUFQLE1BQU8saUJBQWU7RUFDYTtFQUF6QyxZQUF5QyxZQUFlO0FBQWYsU0FBQSxhQUFBO0VBQWtCO0VBRXpELGFBQWEsVUFBaUM7QUFDNUMsUUFBSSxrQkFBa0IsS0FBSyxVQUFVLEdBQUc7QUFDdEMsYUFBTyxVQUFVLEVBQUUsS0FBSyxjQUFXO0FBQ2pDLGlCQUFTLFFBQVE7TUFDbkIsQ0FBQztJQUNIO0VBQ0Y7O3FDQVRXLGtCQUFlLHNCQUNSLFdBQVcsQ0FBQTtFQUFBOytFQURsQixrQkFBZSxTQUFmLGlCQUFlLFdBQUEsWUFGZCxPQUFNLENBQUE7OzsrRUFFUCxpQkFBZSxDQUFBO1VBSDNCO1dBQVc7TUFDVixZQUFZO0tBQ2I7O1VBRVk7V0FBTyxXQUFXOzs7OztBRkl6QixJQUFPLGVBQVAsTUFBTyxjQUFZO0VBSUQ7RUFGdEIsUUFBUTtFQUVOLFlBQW9CLGlCQUFnQztBQUFoQyxTQUFBLGtCQUFBO0VBQW1DO0VBS3hELFdBQVE7QUFDUCxTQUFLLGdCQUFnQixhQUFhLE1BQUs7QUFDckMsbUJBQVk7SUFDZCxDQUFDO0VBQ0g7O3FDQWJXLGVBQVksZ0NBQUEsZUFBQSxDQUFBO0VBQUE7NkVBQVosZUFBWSxXQUFBLENBQUEsQ0FBQSxVQUFBLENBQUEsR0FBQSxPQUFBLEdBQUEsTUFBQSxHQUFBLFVBQUEsU0FBQSxzQkFBQSxJQUFBLEtBQUE7QUFBQSxRQUFBLEtBQUEsR0FBQTtBQ1R6QixNQUFBLHdCQUFBLEdBQUEsZUFBQTs7b0JES1ksWUFBWSxHQUFBLGVBQUEsRUFBQSxDQUFBOzs7Z0ZBSVgsY0FBWSxDQUFBO1VBTnhCO3VCQUNXLFlBQVUsU0FDWCxDQUFDLFlBQVksR0FBQyxVQUFBLGtEQUFBLENBQUE7Ozs7aUZBSVosY0FBWSxFQUFBLFdBQUEsZ0JBQUEsVUFBQSw0QkFBQSxZQUFBLEdBQUEsQ0FBQTtBQUFBLEdBQUE7Ozs7Ozs7K0RBQVosY0FBWSxFQUFBLFNBQUEsQ0FBQUEsS0FBQSx3QkFBQSxHQUFBLENBQUEsY0FBQSxTQUFBLEdBQUEsYUFBQSxFQUFBLENBQUE7RUFBQTtBQUFBLEdBQUEsT0FBQSxjQUFBLGVBQUEsY0FBQSxxQkFBQSxLQUFBLElBQUEsQ0FBQTtBQUFBLEdBQUEsT0FBQSxjQUFBLGVBQUEsZUFBQSxZQUFBLE9BQUEsWUFBQSxJQUFBLEdBQUEsNEJBQUEsT0FBQSxFQUFBLE9BQUEsTUFBQSxxQkFBQSxFQUFBLFNBQUEsQ0FBQTtBQUFBLEdBQUE7OztBSFB6QixxQkFBcUIsY0FBYyxTQUFTLEVBQ3pDLE1BQU0sQ0FBQyxRQUFRLFFBQVEsTUFBTSxHQUFHLENBQUM7IiwibmFtZXMiOlsiaTAiXX0=
